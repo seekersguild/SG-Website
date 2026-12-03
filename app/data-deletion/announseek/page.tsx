@@ -15,10 +15,13 @@ export const metadata: Metadata = {
 
 export default function AnnounSeekDataDeletionPage() {
   return (
-    <LegalPage title={title}>
-      <p>Users may request deletion of applicable information associated with AnnounSeek.</p>
+    <LegalPage
+      title={title}
+      current="deletion"
+      intro="Users may request deletion of applicable information associated with AnnounSeek."
+    >
       <p>To submit a deletion request, contact:</p>
-      <address>Seekers Guild<br />Email: <a href="mailto:seekersguild.community@gmail.com">seekersguild.community@gmail.com</a></address>
+      <address>Seekers Guild<br />Email: <a href="mailto:seekersguild.community@gmail.com?subject=AnnounSeek%20Data%20Deletion%20Request">seekersguild.community@gmail.com</a></address>
       <p>Use the subject:</p>
       <p><strong>AnnounSeek Data Deletion Request</strong></p>
       <p>Please include enough information for Seekers Guild to identify the relevant interaction or data.</p>
