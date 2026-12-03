@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, partners } from "../content/site";
+import { CONTACT_EMAIL } from "../content/site";
 import { partnershipContact, partnershipOptions, partnershipProgrammes } from "../content/partnership";
 import { Paint, SectionHead } from "./Sections";
 
@@ -28,7 +28,6 @@ export function PartnershipOpening() {
             <Link className="text-link" href="/impact">See our impact</Link>
           </aside>
         </div>
-        <p className="partnership-opening__partners">Our partner ecosystem includes {partners.map((partner) => partner.name).join(", ")}.</p>
       </div>
     </section>
   );

@@ -24,7 +24,6 @@
 .partnership-opening__evidence strong { font-weight: 600; color: var(--heliodor-light); }
 .partnership-opening__evidence > .text-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step-small); }
 .partnership-source { margin-top: 8px; color: var(--on-dark-2); font-size: var(--step-xs); }
-.partnership-opening__partners { margin-top: clamp(44px, 5.5vw, 72px); max-width: 95ch; font-family: var(--f-serif); font-size: var(--step-small); color: var(--on-dark-2); }
 .partnership-intro { max-width: 60ch; margin-top: 24px; }
 .partnership-reading-layout { display: grid; gap: clamp(36px, 4vw, 56px); }
 .partnership-reading-intro .heading { max-width: none; }

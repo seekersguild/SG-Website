@@ -4,7 +4,7 @@
    add only what those cannot express. */
 
 /* One line under a heading, saying what the section is for. */
-.glance, .reasons, .audience, .tiers, .ecosystem, .partners-list, .ways {
+.glance, .reasons, .audience, .tiers, .ecosystem, .ways {
   --band-pad: clamp(64px, 6vw, 88px);
   --head-gap: 32px;
 }
@@ -207,61 +207,6 @@
   color: var(--sapphire-deep);
   padding-top: 4px;
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
-}
-
-/* ----- Partner ecosystem (impact): the strategic partner leads ----- */
-
-.ally-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 20px);
-  margin-top: var(--head-gap);
-}
-
-.ally {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 28px 0;
-  border-bottom: 1px solid rgb(253 254 254 / 0.25);
-}
-
-.ally--strategic {
-  grid-column: 1 / -1;
-  padding-bottom: 40px;
-}
-
-.ally__relationship {
-  font-family: var(--f-sans);
-  font-size: var(--step-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--white);
-}
-
-.ally__name {
-  font-family: var(--f-serif);
-  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--white);
-}
-
-.ally--strategic .ally__name {
-  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
-}
-
-.ally__body {
-  max-width: 60ch;
-  font-size: var(--step-body);
-  line-height: 1.7;
-  color: var(--on-dark-2);
-}
-
-@media (max-width: 760px) {
-  .ally-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ----- Programmes: flagship mark and who is in the room ----- */

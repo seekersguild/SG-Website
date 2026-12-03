@@ -54,13 +54,36 @@ export const ecosystem = [
   { year: "2025", name: "Match & Hatch", detail: "Philippine Startup Week 2025." },
 ];
 
-/* The partner ecosystem (Community Overview 2026). */
-export const partners = [
-  { name: "Apex Human", description: "AI product-building education.", relationship: "Long-term partner" },
-  { name: "Internly", description: "Internship discovery and hiring for Filipino students and employers.", relationship: "Long-term partner" },
-  { name: "SnappyStrip", description: "A customisable web-based photobooth and digital experience.", relationship: "Long-term partner" },
-  { name: "GDG on Campus PUP", description: "Google Developer Groups on Campus, Polytechnic University of the Philippines.", relationship: "Long-term partner" },
-  { name: "Tutorials Dojo", description: "A Manila-founded technology learning platform focused on cloud and IT certification training.", relationship: "Strategic partner" },
+/* The partner ecosystem. Long-term partners come first, in this fixed order;
+   event partners follow, in no ranked order. Logos come from the guild's
+   partner-logo Drive folder, trimmed to public/images/partners/<slug>.webp;
+   width and height are the files' pixel sizes. Descriptions are from
+   Community Overview 2026. */
+export type Partner = { name: string; slug: string; width: number; height: number; description?: string };
+
+export const longTermPartners: Partner[] = [
+  { name: "Tutorials Dojo", slug: "tutorials-dojo", width: 240, height: 240, description: "A Manila-founded technology learning platform focused on cloud and IT certification training." },
+  { name: "Apex Human", slug: "apex-human", width: 720, height: 116, description: "AI product-building education." },
+  { name: "Internly", slug: "internly", width: 720, height: 213, description: "Internship discovery and hiring for Filipino students and employers." },
+  { name: "SnappyStrip", slug: "snappystrip", width: 720, height: 150, description: "A customisable web-based photobooth and digital experience." },
+  { name: "GDG on Campus PUP", slug: "gdg-on-campus-pup", width: 720, height: 237, description: "Google Developer Groups on Campus, Polytechnic University of the Philippines." },
+  // shortcut: no approved description yet, so the back shows the name only. Add one when the guild supplies it.
+  { name: "Axon Enjin", slug: "axon-enjin", width: 367, height: 240 },
+];
+
+export const eventPartners: Partner[] = [
+  { name: "AWS Student Builder Group BulSU", slug: "aws-bulsu", width: 240, height: 240 },
+  { name: "ASES Manila", slug: "ases-manila", width: 472, height: 160 },
+  { name: "Banana Media Network", slug: "banana-media-network", width: 637, height: 240 },
+  { name: "CNCP PUP", slug: "cncp-pup", width: 413, height: 240 },
+  { name: "Huawei Cloud Developer Group", slug: "huawei-cloud-developer-group", width: 538, height: 144 },
+  { name: "iSkolar", slug: "iskolar", width: 230, height: 240 },
+  { name: "Kiro Community", slug: "kiro-community", width: 237, height: 240 },
+  { name: "MCC PUP", slug: "mcc-pup", width: 257, height: 240 },
+  { name: "Microsoft Student Community Philippines", slug: "microsoft-student-community-ph", width: 720, height: 237 },
+  { name: "NEN Digital", slug: "nen-digital", width: 696, height: 240 },
+  { name: "PUP Hygears", slug: "pup-hygears", width: 371, height: 240 },
+  { name: "PH Startup Week", slug: "ph-startup-week", width: 710, height: 240 },
 ];
 
 /* Why organisations partner with the guild, each reason stated from the
