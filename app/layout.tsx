@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import { Ambient } from "./components/Ambient";
 import { BootLoader } from "./components/BootLoader";
 import { LoadingScreen } from "./components/LoadingScreen";
-import { Magnetic } from "./components/Magnetic";
 import { ScrollAccents } from "./components/ScrollAccents";
 import { ScrollMotion } from "./components/ScrollMotion";
 import { SectionNavigation } from "./components/SectionNavigation";
@@ -109,7 +108,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ScrollAccents />
         <ScrollMotion />
         <SectionNavigation />
-        <Magnetic />
       </body>
     </html>
   );

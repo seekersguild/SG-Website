@@ -1,0 +1,63 @@
+.measure {
+  max-width: calc(70ch + var(--gutter) * 2);
+}
+
+.header {
+  padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px));
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.title {
+  font-family: var(--f-guild);
+  font-size: var(--step-head);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  color: var(--heliodor);
+}
+
+.updated {
+  margin-top: 20px;
+  color: var(--on-dark-2);
+}
+
+.body {
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.content {
+  overflow-wrap: anywhere;
+}
+
+.content > * + * {
+  margin-top: 20px;
+}
+
+.content h2 {
+  margin-top: 40px;
+  font-family: var(--f-guild);
+  font-size: var(--step-h3);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sapphire-deep);
+}
+
+.content ul {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+
+.content li + li {
+  margin-top: 8px;
+}
+
+.content a {
+  color: var(--sapphire-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.content address {
+  font-style: normal;
+}
