@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { EcosystemSection, PartnersSection } from "../components/OrgSections";
+import { EventStory } from "../components/EventStory";
 import { GatheringsSection } from "../components/Sections";
 import { StructuredData } from "../components/StructuredData";
 
@@ -14,12 +15,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Seekers Guild impact", description },
 };
 
-/* The evidence: the work, the gatherings, and who backs it. */
+/* The evidence: the work, the moments, the gatherings, and who backs it. */
 export default function Impact() {
   return (
     <>
       <StructuredData events />
       <EcosystemSection />
+      <EventStory />
       <GatheringsSection />
       <PartnersSection />
     </>

@@ -1,7 +1,7 @@
 /* Desktop chapters fill the reading viewport. Minimum heights let longer
    sections grow naturally; touch layouts retain their content-driven height. */
 @media (min-width: 1101px) {
-  .band:not(.hero):not(.vision):not(.who) {
+  .band:not(.hero):not(.vision):not(.who):not(.event-story) {
     min-height: calc(100svh - var(--header-h) + var(--cut));
     display: flex;
     flex-direction: column;
