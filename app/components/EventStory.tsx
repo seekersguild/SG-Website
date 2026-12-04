@@ -131,7 +131,7 @@ export function EventStory() {
         const top = storyTop + storiesList.offsetHeight + 32;
         const room = sky.offsetTop - 44 - top;
         // One near-full-width photo at a time, so faces stay recognisable.
-        phoneH = Math.round(clamp(room, 150, (W - 64) / 1.5));
+        phoneH = Math.round(clamp(room, 100, (W - 64) / 1.5));
         stripH = phoneH;
         stripTop = Math.round(top + Math.max(0, room - stripH) / 2);
       }
