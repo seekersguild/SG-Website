@@ -212,8 +212,9 @@
   padding: 0;
 }
 
+/* Above the shards (-1) so they sit behind the dark side. */
 [data-live] .event-story__panel {
-  z-index: -1;
+  z-index: 0;
   right: auto;
   width: var(--panel-w);
   background: rgb(3 22 58 / 0.62);
