@@ -1,0 +1,375 @@
+/* ---------- Partner ecosystem (home, partners) ----------
+   Two ranks without labels. Long-term partners: a fixed row of larger
+   gold-framed tiles. Event partners: smaller cut-corner tiles drifting below
+   the compass. Everything here is static by default; motion is added only
+   under prefers-reduced-motion: no-preference, at the end of this file. */
+
+.partner-eco {
+  --band-pad: clamp(72px, 8vw, 120px);
+  --head-gap: clamp(36px, 4vw, 48px);
+  /* clip, not hidden: the bezel ring overflows the bottom, and a hidden box
+     can still be scrolled by anchors and scrollIntoView, lifting the facets. */
+  overflow: clip;
+}
+
+.partner-eco__facets {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+}
+
+/* The compass bezel, faint, turning behind the event row. */
+.partner-eco__ring {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  bottom: clamp(-620px, -44vw, -300px);
+  width: clamp(560px, 76vw, 1100px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.partner-eco__ring img { display: block; width: 100%; height: 100%; }
+
+.partner-eco__head .section-head { justify-items: center; text-align: center; }
+
+/* ----- Long-term partners ----- */
+
+.pe-anchors {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+  width: 100%;
+  max-width: calc(1160px + var(--gutter) * 2);
+  margin: var(--head-gap) auto 0;
+  padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.pe-anchor.ornate {
+  display: block;
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  border-color: #c99600;
+  background: var(--white);
+  box-shadow: inset 0 0 0 4px var(--white), inset 0 0 0 5px rgb(201 150 0 / 0.35);
+  perspective: 900px;
+}
+
+.pe-anchor .ornate__corner { z-index: 2; width: 24px; height: 24px; }
+.pe-anchor .ornate__corner svg { stroke: var(--heliodor); stroke-width: 2.4; }
+.pe-anchor .corner__gem { fill: var(--heliodor); stroke: none; }
+
+.pe-card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.pe-card:focus-visible { outline: 2px solid var(--heliodor); outline-offset: 5px; }
+
+/* Flex, not grid: a grid row would size to the logo's natural height before
+   its percentage height resolved, and square marks would overflow. */
+.pe-card__face {
+  position: absolute;
+  inset: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.pe-card__face--front img { width: auto; max-width: 74%; object-fit: contain; }
+
+/* The back: the partner's name and what they do, on the guild's deep blue. */
+.pe-card__face--back {
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--face-dark);
+  color: var(--on-dark);
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.pe-card__name {
+  font-family: var(--f-guild);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--heliodor);
+  text-wrap: balance;
+}
+
+.pe-card__body {
+  font-family: var(--f-serif);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.pe-card[aria-expanded="true"] { transform: rotateY(180deg); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hover sits on the still frame, not the turning card: mid-fold the card
+     is edge-on, and a cursor off its centre would drop and retrigger it. */
+  .pe-anchor:hover .pe-card { transform: rotateY(180deg); }
+}
+
+/* ----- The compass and the gold line ----- */
+
+/* One column held to the section's width: without minmax(0, 1fr) the column
+   grows to the drifting track's full length and pushes the compass off centre. */
+.pe-drift { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; }
+
+.pe-compass {
+  position: relative;
+  z-index: 2;
+  width: 120px;
+  aspect-ratio: 1;
+  margin-top: clamp(32px, 3.5vw, 44px);
+}
+
+.pe-compass svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pe-compass__face { fill: var(--sapphire-deep); stroke: rgb(255 205 3 / 0.45); stroke-width: 1; }
+.pe-tick { stroke: rgb(255 205 3 / 0.45); stroke-width: 1.2; stroke-linecap: round; }
+.pe-tick--major { stroke: var(--heliodor); stroke-width: 2.6; }
+.pe-compass__letter { fill: var(--heliodor); font-family: var(--f-guild); font-size: 15px; font-weight: 700; }
+.pe-gold { stroke-width: 0.4; }
+.pe-gold--0 { fill: #ffcd03; stroke: #ffcd03; }
+.pe-gold--1 { fill: #feb812; stroke: #feb812; }
+.pe-gold--2 { fill: #ffdd56; stroke: #ffdd56; }
+.pe-gold--3 { fill: #ffd52e; stroke: #ffd52e; }
+.pe-rose--0 { fill: #fdfefe; }
+.pe-rose--1 { fill: #d9fdfe; }
+.pe-rose--2 { fill: #0672f8; }
+.pe-rose--3 { fill: #04419c; }
+.pe-needle__n1 { fill: #ffdd56; }
+.pe-needle__n2 { fill: #feb812; }
+.pe-needle__s1 { fill: #d9fdfe; }
+.pe-needle__s2 { fill: #9fc4f5; }
+
+.pe-drift__lane { position: relative; width: 100%; padding-block: 22px; }
+
+.pe-drift__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  background: rgb(255 205 3 / 0.6);
+}
+
+.pe-drift__lane::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--heliodor);
+  transform: rotate(45deg);
+}
+
+/* ----- Event partners ----- */
+
+.pe-drift__row { position: relative; z-index: 1; overflow: hidden; padding-block: 10px; }
+
+/* Static: the event partners wrap into rows. The drifting row is added below. */
+.pe-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 18px;
+  max-width: calc(1160px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.pe-tile { position: relative; flex: 0 0 auto; width: 168px; aspect-ratio: 2 / 1; }
+.pe-tile--copy { display: none; }
+.pe-tile__lift { position: absolute; inset: 0; }
+
+.pe-tile__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  clip-path: polygon(5% 0, 95% 0, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0 90%, 0 10%);
+}
+
+.pe-tile__sheet img { width: auto; max-width: 78%; object-fit: contain; }
+
+.pe-tile__edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pe-tile__edge polygon {
+  fill: none;
+  stroke: var(--heliodor);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.pe-drift__foot {
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+/* Nothing moves under reduced motion, so the pause control and its row go. */
+@media (prefers-reduced-motion: reduce) {
+  .pe-drift__foot { display: none; }
+}
+
+.pe-pause {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 205 3 / 0.3);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--heliodor-light);
+  font-family: var(--f-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.pe-pause svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pe-pause:hover { background: rgb(255 205 3 / 0.14); }
+.pe-pause:active { transform: scale(0.97); }
+.pe-pause:focus-visible { outline: 2px solid var(--heliodor); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .pe-anchors { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+}
+
+@media (max-width: 640px) {
+  .pe-anchors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pe-compass { width: 96px; }
+  .pe-drift__lane { padding-block: 16px; }
+  .pe-tile { width: 124px; }
+  .pe-track { gap: 12px; }
+}
+
+/* Phones: the long-term cards keep their 3:2 shape and cap near 160px wide,
+   larger than the 124px event tiles but not a screen of their own. The
+   back's type steps down to fit. */
+@media (max-width: 640px) {
+  .pe-anchors { max-width: 380px; gap: 14px; }
+  .pe-card__face--back { gap: 2px; padding: 4px 8px; }
+  .pe-card__name { font-size: 0.75rem; }
+  .pe-card__body { font-size: 0.6875rem; line-height: 1.25; }
+}
+
+/* Under 360px a description no longer fits a card: the back shows the name,
+   and the description stays for screen readers. */
+@media (max-width: 359px) {
+  .pe-card__body {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ----- Motion: body, interaction, feel ----- */
+
+@keyframes pe-unfold { from { opacity: 0; transform: perspective(900px) rotateY(-84deg); } }
+@keyframes pe-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pe-dial-in { from { opacity: 0; transform: rotate(-8deg) scale(0.96); } }
+@keyframes pe-needle-in { from { transform: rotate(-56deg); } }
+/* Move by exactly one set; the copies behind it fill the screen. */
+@keyframes pe-drift { to { transform: translateX(calc(-100% / var(--sets, 2))); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entry: tiles unfold in a short wave, then the compass settles and the
+     event row rises. Keyed to the section first coming into view. */
+  .partner-eco[data-seen] .pe-anchor {
+    transform-origin: left center;
+    animation: pe-unfold 760ms var(--ease-out) backwards;
+    animation-delay: min(calc(var(--i, 0) * 60ms), 400ms);
+  }
+  .partner-eco[data-seen] .pe-compass { animation: pe-dial-in var(--duration-compass-align) var(--ease-out) 300ms backwards; }
+  .partner-eco[data-seen] .pe-needle { animation: pe-needle-in var(--duration-compass-settle) var(--ease-compass) 540ms backwards; }
+  .partner-eco[data-seen] .pe-drift__row { animation: pe-rise 700ms var(--ease-out) 520ms backwards; }
+
+  .pe-needle { transform-box: view-box; transform-origin: 150px 150px; }
+
+  /* The origami fold. */
+  .pe-card { transition: transform 620ms var(--ease-out); }
+
+  /* Ambient: dial and bezel turn against each other. */
+  .pe-compass__dial { transform-box: view-box; transform-origin: 150px 150px; animation: spin-back 140s linear infinite; }
+  .partner-eco__ring img { animation: spin 140s linear infinite; }
+
+  /* The drifting row: one flex line, the list repeated, moved by one set. */
+  .pe-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+    width: max-content;
+    max-width: none;
+    padding-inline: 0;
+    animation: pe-drift calc(var(--n) * 186s / 30) linear infinite;
+  }
+  .pe-tile { margin-right: 18px; }
+  .pe-tile--copy { display: block; }
+
+  .pe-tile__lift,
+  .pe-tile__sheet img { transition: transform 400ms var(--ease-out); }
+  .pe-tile__edge polygon { transition: stroke-dashoffset 520ms var(--ease-out); }
+  .pe-tile[data-lit] .pe-tile__lift { transform: translateY(-5px); }
+  .pe-tile[data-lit] .pe-tile__sheet img { transform: scale(1.07); }
+  .pe-tile[data-lit] .pe-tile__edge polygon { stroke-dashoffset: 0; }
+
+  .pe-pause { display: inline-flex; }
+
+  .pe-drift__row:hover .pe-track,
+  .pe-drift[data-paused] .pe-track,
+  .pe-drift[data-offscreen] .pe-track,
+  .pe-drift[data-paused] .pe-compass__dial,
+  .pe-drift[data-offscreen] .pe-compass__dial,
+  .partner-eco:has(.pe-drift[data-paused]) .partner-eco__ring img,
+  .partner-eco:has(.pe-drift[data-offscreen]) .partner-eco__ring img,
+  [data-ambient-hidden] .pe-track,
+  [data-ambient-hidden] .pe-compass__dial,
+  [data-ambient-hidden] .partner-eco__ring img {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 640px) {
+    .pe-tile { margin-right: 12px; }
+    .pe-track { animation-duration: calc(var(--n) * 136s / 30); }
+  }
+}

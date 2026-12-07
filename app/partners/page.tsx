@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PartnerEcosystemSection } from "../components/PartnerEcosystem";
 import { PartnershipOpening, PartnershipOptions, PartnershipProgrammes } from "../components/PartnershipSections";
 import { StructuredData } from "../components/StructuredData";
 
@@ -19,6 +20,7 @@ export default function Partners() {
     <>
       <StructuredData />
       <PartnershipOpening />
+      <PartnerEcosystemSection />
       <PartnershipProgrammes />
       <PartnershipOptions />
     </>

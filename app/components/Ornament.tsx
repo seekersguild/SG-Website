@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /* The guild's ornament set, drawn once in SVG and reused:
    a filigree divider for headings, and gold corner flourishes for framed panels. */
@@ -95,9 +95,9 @@ function Corner() {
 }
 
 /* A panel framed in gold, with a flourish at each corner. */
-export function Ornate({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "li" | "blockquote" }) {
+export function Ornate({ children, className = "", as: Tag = "div", style }: { children: ReactNode; className?: string; as?: "div" | "li" | "blockquote"; style?: CSSProperties }) {
   return (
-    <Tag className={`ornate ${className}`}>
+    <Tag className={`ornate ${className}`} style={style}>
       <span className="ornate__corner ornate__corner--tl">
         <Corner />
       </span>
