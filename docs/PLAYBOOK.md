@@ -72,6 +72,8 @@ The painting review (26 November 2026) checked originals for visible people and 
 
 For UI/content changes, run `npm run lint`, `npm run build`, and the relevant smoke/browser checks. Verify actual phone/tablet/desktop rendering for visual changes. Check the published destination after deployment; a passing local build does not close a production-facing issue. For claims, check the guild source and owner, links, dates, approval, and current programme/event status. Keep issue acceptance criteria as the closure checklist.
 
+`main` is the stable production baseline; `dev` is the integration and QA target. Start feature and fix branches from an up-to-date `dev` only after pending work has been integrated there, then PR back into `dev`. Do not push directly to `main`. Promote a reviewed, production-ready `dev` to `main` through a PR after the release-blocking issues and QA checks are resolved. The [README](../README.md) gives the contributor commands and current branch-state note.
+
 Releases are cut from a clean `main` with `npm run release:patch`, `release:minor`, or `release:major`. The preversion script checks branch and type safety; tagging triggers `.github/workflows/release.yml`, which installs, checks, builds, and publishes notes from `feat:`, `fix:`, and related commit messages. `npm run release:notes` previews those notes. Use patch for fixes/copy, minor for new features, major for major redesign/URL changes. A GitHub Release records a version; hosting deployment is separate. Verify the deployed commit and key routes before closing issues. If Luma is unavailable during build, the saved event snapshot is the fallback, so stale-event classification still needs review.
 
 ## Maintenance triggers

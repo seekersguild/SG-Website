@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MagicCircle, Motes } from "./components/MagicCircle";
 import { MagneticCompass } from "./components/MagneticCompass";
 import { AtAGlanceSection } from "./components/OrgSections";
+import { PartnerEcosystemSection } from "./components/PartnerEcosystem";
 import { CloseSection, GatheringsSection, Paint, WhoSection } from "./components/Sections";
 import { StructuredData } from "./components/StructuredData";
 
@@ -57,6 +58,7 @@ export default function Home() {
 
       <AtAGlanceSection />
       <WhoSection />
+      <PartnerEcosystemSection />
       <GatheringsSection next />
       <CloseSection />
 

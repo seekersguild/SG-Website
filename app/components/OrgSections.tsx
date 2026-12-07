@@ -1,13 +1,13 @@
 ﻿import Link from "next/link";
 
 import { getEvents } from "../content/events";
-import { atAGlance, CONTACT_EMAIL, ecosystem, LUMA_URL, partners, socialLinks } from "../content/site";
+import { atAGlance, CONTACT_EMAIL, ecosystem, LUMA_URL, socialLinks } from "../content/site";
 import { Paint, SectionHead } from "./Sections";
 
 /* The sections that present the guild as an organisation. Each appears on
    exactly one page, where it belongs:
-     Home        At a glance
-     Impact      Our work so far, Partner ecosystem
+     Home        At a glance (the partner ecosystem is PartnerEcosystem.tsx)
+     Impact      Our work so far
      Get involved  Ways to get involved
      Contact     the contact list, inside the page's opening
    Each reuses a layout the site already has (mission rows, pillar columns,
@@ -70,29 +70,6 @@ export function EcosystemSection() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* Impact: the organisations that back the guild, strategic partner first. */
-export function PartnersSection() {
-  const ordered = [...partners].sort((a, b) => Number(b.relationship.startsWith("Strategic")) - Number(a.relationship.startsWith("Strategic")));
-  return (
-    <section className="band band--blue band--cut band--cut-left partners-list" id="partners" aria-labelledby="partners-title">
-      <Paint which="light" artwork="impact-partners" />
-      <span className="sky sky--stars" aria-hidden="true" />
-      <div className="wrap">
-        <SectionHead id="partners-title" title="Our partner ecosystem" tone="dark" />
-        <ul className="ally-list">
-          {ordered.map((partner) => (
-            <li key={partner.name} className={partner.relationship.startsWith("Strategic") ? "ally ally--strategic" : "ally"}>
-              <h3 className="ally__name">{partner.name}</h3>
-              <p className="ally__relationship">{partner.relationship}</p>
-              <p className="ally__body">{partner.description}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
